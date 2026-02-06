@@ -77,7 +77,7 @@ class Pi0Config(_model.BaseModelConfig):
     max_token_len: int = 48
 
     effort_type: EffortType = EffortType.NO
-    effort_dim: int = 14
+    effort_dim: int = 6
 
     @property
     @override
@@ -365,7 +365,6 @@ class Pi0(_model.BaseModel):
             effort_loss = jnp.mean(jnp.square(v_t[..., self.action_dim:] - u_t[..., self.action_dim:]), axis=-1)
             return jnp.concatenate((action_loss,0.1*effort_loss))# action_loss + 0.1 * effort_loss
         else:
-            print("*******************")
             return jnp.mean(jnp.square(v_t - u_t), axis=-1)
             
 

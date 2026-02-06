@@ -6,19 +6,21 @@ import jax.numpy as jnp
 import matplotlib.pyplot as plt
 import numpy as np
 
+import time
+
 config = _config.get_config("pi0_lora_effort_history")
 checkpoint_dir = "/home/kelin/TA-VLA/checkpoints/pi0_lora_er_effort_history/ER_test/29999"
 
 # Create a trained policy.
 policy = policy_config.create_trained_policy(config, checkpoint_dir)
 
-dataset = LeRobotDataset("org/ER_TAVLA",local_files_only = True)
+dataset = LeRobotDataset("org/ER_TAVLA1",local_files_only = True)
 a = dataset[0]["observation.effort"].reshape(1,6)
 b = a.repeat(10, 1)
 prediction = []
 gt = []
 
-for i in range(600):
+for i in range(600,1200):
     sample = dataset[i]
     for j in range(b.shape[0] - 1):
         b[j] = b[j+1]
@@ -33,7 +35,10 @@ for i in range(600):
         "effort": b,
         "prompt": "DEBUG",
     }
+    start_time = time.time()
     action_chunk = policy.infer(example)["actions"]
+    end_time = time.time()
+    print(end_time-start_time)
     prediction.append(action_chunk[0,:7])
     gt.append(np.array(sample["action"]))
 

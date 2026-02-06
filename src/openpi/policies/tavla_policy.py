@@ -60,7 +60,7 @@ class TavlaInputs(transforms.DataTransformFn):
             "image_mask": image_masks,
             "state": state,
         }
-
+        # print(data['effort'])
         if "effort" in data:
             inputs["effort"] = data["effort"]
 
